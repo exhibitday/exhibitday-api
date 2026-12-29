@@ -1,0 +1,34 @@
+# ExhibitDay API client for Ruby
+
+> ExhibitDay is trade show planning, project management, and event team collaboration software for exhibitors. This is the official Ruby library for the ExhibitDay API.
+
+- Install: `gem install exhibitday`. Needs Ruby 3.0 or later.
+- Key: Workspace Settings > API & Integrations > API Access in ExhibitDay. Plans that include API access: https://www.exhibitday.com/Plans. The client reads the `EXHIBITDAY_API_KEY` environment variable. Never put the key in code, a web page or a mobile app.
+- Retries: the library waits and tries again by itself when that is safe. Don't add your own retry loop.
+- Rate limit: 50 calls per second per workspace by default.
+- Records are hashes with symbol keys: `event[:name]`.
+- Leave an argument out to keep a saved value. Pass `nil` to clear it.
+- Lists return a `Page` you can loop over. `list_all` reads every page.
+- Errors: `ExhibitDay::NotFoundError`, `BadRequestError`, `AuthenticationError`, `ConflictError`, `RateLimitError` and `ServerError` are all `ExhibitDay::APIError`, with `status_code`, `error_code` and `request_id`. `ExhibitDay::ConnectionError` means no answer arrived.
+- A file is a `Pathname`, an open file, or a `[name, bytes]` pair.
+- Creates take `idempotency_key:`: send the same key within 24 hours and the record is not added twice. Asset custom fields go in `custom_fields: { field_id => value }`.
+
+## Example
+
+### List upcoming trade shows
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+client.events.list_all(filter_by_start_date_greater_than_or_equal_to: Date.today) do |event|
+  puts "#{event[:start_date]} #{event[:name]} #{event[:booth_number]}"
+end
+```
+
+## More
+
+- `llms-full.txt`, next to this file: more examples, every call and every record's fields
+- [Guide](https://github.com/exhibitday/exhibitday-api/blob/main/ruby/README.md): examples of common trade show tasks
+- [API reference for AI tools](https://api.exhibitday.com/llms.txt): rules and limits of every call
+- [ExhibitDay MCP server](https://mcp.exhibitday.com/llms.txt): use ExhibitDay from an AI assistant without code

@@ -1,0 +1,291 @@
+{
+ "AnnualBudget": [
+  "exhibitday_url"
+ ],
+ "AssetReservation": [
+  "exhibitday_url"
+ ],
+ "AssetReservationDetails": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "BoothService": [
+  "audio_video",
+  "booth_structure",
+  "catering",
+  "exhibitday_url",
+  "flooring",
+  "floral",
+  "furniture",
+  "labor",
+  "lead_retrieval",
+  "material_handling",
+  "media",
+  "meeting_space",
+  "refrigeration",
+  "related_items",
+  "signage",
+  "utility"
+ ],
+ "BoothServiceAudioVideoFields": [
+  "audio_microphone_requirements",
+  "display_screen_requirements",
+  "equipment_services_required",
+  "mounting_placement_requirements",
+  "playback_source_requirements",
+  "power_connectivity_requirements",
+  "setup_testing_requirements"
+ ],
+ "BoothServiceBoothStructureFields": [
+  "booth_size_footprint",
+  "configuration_layout_requirements",
+  "drawing_rendering_approval_status_id",
+  "drawing_rendering_due_date",
+  "drawing_rendering_required",
+  "exhibit_structure_type_id",
+  "flooring_included",
+  "furniture_included",
+  "graphics_included",
+  "height_structural_requirements",
+  "included_components_services",
+  "installation_dismantle_coverage_id",
+  "other_structure_requirements",
+  "structure_components"
+ ],
+ "BoothServiceCateringFields": [
+  "dietary_allergy_requirements",
+  "equipment_requirements",
+  "expected_guest_count",
+  "food_beverage_menu_requirements",
+  "replenishment_service_requirements",
+  "service_area_placement",
+  "service_meal_period",
+  "service_staff_requirements",
+  "service_style",
+  "serving_supplies_requirements",
+  "utility_requirements"
+ ],
+ "BoothServiceFlooringFields": [
+  "area_dimensions",
+  "color_finish",
+  "edge_transition_requirements",
+  "flooring_type",
+  "installation_requirements",
+  "padding_required",
+  "removal_requirements"
+ ],
+ "BoothServiceFloralFields": [
+  "arrangement_decor_type",
+  "color_theme",
+  "container_planter_requirements",
+  "placement",
+  "quantity",
+  "refresh_maintenance_requirements",
+  "removal_pickup_requirements"
+ ],
+ "BoothServiceFurnitureFields": [
+  "assembly_placement_requirements",
+  "color_finish",
+  "dimensions_size",
+  "furniture_items_required",
+  "placement_area",
+  "return_pickup_requirements"
+ ],
+ "BoothServiceLaborFields": [
+  "access_coverage_requirements",
+  "approval_status_id",
+  "booth_components_materials",
+  "cleaning_services_required",
+  "crew_size",
+  "drawing_due_date",
+  "dress_uniform_requirements",
+  "engineering_drawing_required",
+  "estimated_labor_hours",
+  "forklift_service_hours",
+  "forklift_type_capacity",
+  "heaviest_load_weight",
+  "height",
+  "language_requirements",
+  "lift_material_description",
+  "motor_hoist_requirements",
+  "number_of_rigging_points",
+  "operator_included",
+  "people_materials_transported",
+  "pickup_drop_off_requirements",
+  "pickup_placement_requirements",
+  "required_credentials",
+  "rigging_scope",
+  "role_function",
+  "scope_of_work",
+  "security_service_type",
+  "service_frequency",
+  "skill_classification_requirements",
+  "skills_qualifications",
+  "special_instructions",
+  "specialty_discipline",
+  "suspended_item_structure",
+  "tools_equipment_requirements",
+  "total_suspended_weight",
+  "training_briefing_requirements",
+  "transportation_type",
+  "vehicle_capacity_requirements",
+  "work_area",
+  "work_phase_id"
+ ],
+ "BoothServiceLeadRetrievalFields": [
+  "app_access_instructions",
+  "data_export_integration_requirements",
+  "device_license_type",
+  "number_of_devices_licenses",
+  "pickup_delivery_method",
+  "provider_platform",
+  "return_deadline",
+  "return_drop_off_instructions",
+  "return_required",
+  "training_requirements"
+ ],
+ "BoothServiceMaterialHandlingFields": [
+  "empty_container_storage_required",
+  "estimated_weight",
+  "freight_handling_classification",
+  "freight_routing_id",
+  "material_freight_description",
+  "number_of_pieces",
+  "return_handling_required",
+  "special_equipment_handling_requirements",
+  "storage_retrieval_requirements"
+ ],
+ "BoothServiceMediaFields": [
+  "coverage_scope_requirements",
+  "coverage_type_id",
+  "deliverables",
+  "delivery_due_date",
+  "delivery_format_resolution",
+  "editing_post_production_requirements",
+  "estimated_coverage_hours",
+  "shot_list_key_moments",
+  "special_instructions",
+  "usage_licensing_requirements"
+ ],
+ "BoothServiceMeetingSpaceFields": [
+  "access_credential_requirements",
+  "av_included",
+  "capacity",
+  "catering_included",
+  "included_services_amenities_details",
+  "internet_included",
+  "other_space_requirements",
+  "room_setup_seating_arrangement",
+  "room_space_location",
+  "room_space_name",
+  "signage_requirements"
+ ],
+ "BoothServiceRefrigerationFields": [
+  "capacity_dimension_requirements",
+  "delivery_pickup_requirements",
+  "equipment_items_required",
+  "placement_installation_requirements",
+  "power_requirements",
+  "return_cleaning_requirements",
+  "temperature_requirements",
+  "water_drain_requirements"
+ ],
+ "BoothServiceSignageFields": [
+  "artwork_due_date",
+  "artwork_specifications",
+  "artwork_status_id",
+  "delivery_installation_due_date",
+  "dimensions",
+  "material_finish",
+  "mounting_installation_requirements",
+  "placement_location",
+  "quantity",
+  "sign_graphic_type"
+ ],
+ "BoothServiceUtilityFields": [
+  "air_connection_size_type",
+  "air_supply_requirements",
+  "amperage",
+  "bandwidth_requirement",
+  "connection_type",
+  "dedicated_connection_required",
+  "distribution_power_requirements",
+  "drain_connection_requirements",
+  "drain_required",
+  "equipment_served",
+  "installation_requirements",
+  "number_of_connections",
+  "pressure_flow_requirements",
+  "public_ip_required",
+  "quantity",
+  "required_air_pressure",
+  "required_airflow",
+  "service_location",
+  "service_outlet_type",
+  "service_power_rating",
+  "static_ip_required",
+  "supply_connection_requirements",
+  "supply_required",
+  "twenty_four_hour_power_required",
+  "utility_requirements",
+  "utility_type",
+  "voltage",
+  "water_service_type"
+ ],
+ "EventMiscExpenseCredit": [
+  "related_items"
+ ],
+ "Giveaway": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "InventoryAdjustmentDetails": [
+  "exhibitday_url"
+ ],
+ "PermissionOrContentRestriction": [
+  "allowed_with_permission_ids",
+  "content_restriction",
+  "permission_id",
+  "turns_on"
+ ],
+ "PlaybookActivity": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "Shipment": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "Sponsorship": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "StaffEntry": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "StatusResponse": [
+  "error_code",
+  "error_params",
+  "request_id",
+  "warnings"
+ ],
+ "StorageCollateralTransaction": [
+  "exhibitday_url"
+ ],
+ "StorageLocationDetails": [
+  "exhibitday_url"
+ ],
+ "Task": [
+  "assigned_by",
+  "contributors",
+  "related_items"
+ ],
+ "TravelReservation": [
+  "exhibitday_url",
+  "related_items"
+ ],
+ "WorkspaceSettings": [
+  "exhibitday_url"
+ ]
+}

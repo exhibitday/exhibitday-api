@@ -1,0 +1,49 @@
+// Generated from https://api.exhibitday.com/openapi.json by generator/generate.py. Do not edit by hand.
+package com.exhibitday.models;
+
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** WorkspaceCustomEventFieldSetting record. */
+public final class WorkspaceCustomEventFieldSetting {
+    @JsonProperty("field_name") private String fieldName;
+    @JsonProperty("event_tab") private String eventTab;
+    @JsonProperty("field_type") private String fieldType;
+    @JsonProperty("field_label") private String fieldLabel;
+    @JsonProperty("options") private List<String> options;
+    @JsonProperty("is_hidden") private Boolean isHidden;
+    @JsonProperty("is_filterable") private Boolean isFilterable;
+    @JsonProperty("id") private Long id;
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    /** Can be null. */
+    public String getFieldName() { return fieldName; }
+
+    /** Can be null. */
+    public String getEventTab() { return eventTab; }
+
+    /** Can be null. */
+    public String getFieldType() { return fieldType; }
+
+    /** Can be null. */
+    public String getFieldLabel() { return fieldLabel; }
+
+    /** Can be null. */
+    public List<String> getOptions() { return options; }
+
+    public Boolean getIsHidden() { return isHidden; }
+
+    public Boolean getIsFilterable() { return isFilterable; }
+
+    public Long getId() { return id; }
+
+    /** Anything the API sent that this version of the library does not know. */
+    public Map<String, JsonNode> getAdditionalProperties() { return additionalProperties; }
+
+    @JsonAnySetter
+    void add(String name, JsonNode value) { additionalProperties.put(name, value); }
+}

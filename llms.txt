@@ -1,0 +1,9 @@
+# ExhibitDay API client libraries
+
+> ExhibitDay is trade show planning, project management, and event team collaboration software for exhibitors. These are the official libraries for the ExhibitDay API.
+
+- [Python](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/python/llms.txt): install, rules and an example ([every call and record](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/python/llms-full.txt))
+- [JavaScript and TypeScript](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/javascript/llms.txt): install, rules and an example ([every call and record](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/javascript/llms-full.txt))
+- [.NET](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/dotnet/llms.txt): install, rules and an example ([every call and record](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/dotnet/llms-full.txt))
+- [Java](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/java/llms.txt): install, rules and an example ([every call and record](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/java/llms-full.txt))
+- [Ruby](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/ruby/llms.txt): install, rules and an example ([every call and record](https://raw.githubusercontent.com/exhibitday/exhibitday-api/main/ruby/llms-full.txt))

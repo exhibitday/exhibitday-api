@@ -1,0 +1,156 @@
+# ExhibitDay API client for Ruby
+
+[ExhibitDay](https://www.exhibitday.com/) is trade show planning, project management, and event team collaboration software for exhibitors.
+
+This is the official Ruby library for the [ExhibitDay API](https://api.exhibitday.com/). Use it to read and change trade shows and other events, tasks, booth services, staff, travel, shipments, giveaways, sponsorships, budgets, costs and asset reservations.
+
+## Install
+
+Needs Ruby 3.0 or later.
+
+```
+gem install exhibitday
+```
+
+## Connect to ExhibitDay with an API key
+
+1. In ExhibitDay, go to **Workspace Settings > API & Integrations > API Access** and copy your workspace's API key. The [Plans page](https://www.exhibitday.com/Plans) shows which plans include API access.
+2. Save it as an environment variable named `EXHIBITDAY_API_KEY`. The examples below read it from there.
+
+Use this library on your server only. Anyone with the key can read and change your workspace's data, so never put it in a web page or a mobile app.
+
+## Examples
+
+### List upcoming trade shows
+
+Reads every page for you and prints each Event's dates and booth number.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+client.events.list_all(filter_by_start_date_greater_than_or_equal_to: Date.today) do |event|
+  puts "#{event[:start_date]} #{event[:name]} #{event[:booth_number]}"
+end
+```
+
+### Add a trade show when a CRM deal closes
+
+Saves the deal's ID on the Event so you can find it later. Sending the same idempotency key again within 24 hours returns the first Event instead of adding a second one.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+deal_id = "deal-1042"
+event = client.events.create(
+  name: "Packaging Expo 2027",
+  start_date: "2027-05-10",
+  end_date: "2027-05-12",
+  integration_metadata_field_1: deal_id,
+  idempotency_key: deal_id
+)
+puts event[:id], event[:exhibitday_url]
+```
+
+### Add a task with a due date to a trade show
+
+Creates a Task on the Event, for example from a form entry or a support ticket.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+event_id = 12345
+task = client.tasks.create(event_id: event_id, name: "Order booth carpet", due_date: "2027-04-12")
+puts task[:exhibitday_url]
+```
+
+### Record a trade show expense
+
+Adds a miscellaneous expense to the Event, so it counts toward the show's actual costs.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+event_id = 12345
+expense = client.events.misc_expenses_credits.create(event_id: event_id, description: "Booth cleaning", cost: 275.5)
+puts expense[:id]
+```
+
+### Attach a floor plan or other file to a trade show
+
+Uploads a file from your computer to the Event.
+
+```ruby
+require "exhibitday"
+require "pathname"
+
+client = ExhibitDay::Client.new
+event_id = 12345
+client.events.attachments.upload(event_id: event_id, description: "Floor plan", file: Pathname("floor-plan.pdf"))
+```
+
+### Check whether a booth or display is available for a show
+
+Checks a capital asset (Asset type 1) for the dates you need, before you reserve it.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+asset_id = 67890
+answer = client.assets.check_availability(asset_id, 1, start_date: "2027-05-07", end_date: "2027-05-14")
+puts answer[:is_available_under_reservation_policy] ? "Available" : "Already reserved"
+```
+
+### Get only the tasks that changed since the last sync
+
+Keeps another system up to date without reading everything again. Save each record by its ID, because a record from the exact start time can come back twice.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+last_sync = "2027-01-04T09:00:00Z"
+client.tasks.list_all(filter_by_last_update_timestamp_greater_than_or_equal_to: last_sync) do |task|
+  puts "#{task[:id]} #{task[:name]} #{task[:is_completed]}"
+end
+```
+
+### Handle errors from the ExhibitDay API
+
+Decide what to do from the error code. The message can change, and the request ID helps support find the call.
+
+```ruby
+require "exhibitday"
+
+client = ExhibitDay::Client.new
+begin
+  client.events.get(1)
+rescue ExhibitDay::NotFoundError
+  puts "That Event does not exist in this workspace."
+rescue ExhibitDay::APIError => e
+  puts e.status_code, e.error_code, e.request_id
+end
+```
+
+## Good to know
+
+- **Retries:** the library waits and tries again when ExhibitDay is busy or the connection drops, but only when repeating the call is safe. Adding a record sends an idempotency key, so a repeated request doesn't add it twice.
+- **Clearing a value:** Pass `nil` to clear a saved value, such as `client.tasks.update(id: 1, due_date: nil)`. Anything you leave out stays as it is.
+- **Rate limit:** 50 calls per second per workspace by default.
+- **Every call:** each method links to its page in the [API reference](https://api.exhibitday.com/Help/V1), which lists every field and rule.
+
+## Other ways to use ExhibitDay
+
+- **Other languages:** [Python, JavaScript, .NET, Java and Ruby](https://github.com/exhibitday/exhibitday-api)
+- **AI assistants:** connect Claude, ChatGPT, Gemini, Grok and others with the [ExhibitDay MCP server](https://github.com/exhibitday/exhibitday-mcp).
+- **No code:** see [ExhibitDay integrations](https://www.exhibitday.com/Integrations), including Zapier.
+
+## Help
+
+Questions: [support@exhibitday.com](mailto:support@exhibitday.com)
+
+Available under the [MIT License](https://github.com/exhibitday/exhibitday-api/blob/main/LICENSE). ExhibitDay® is a registered trademark of ExhibitDay, Inc.; the license does not cover the ExhibitDay name or logo.

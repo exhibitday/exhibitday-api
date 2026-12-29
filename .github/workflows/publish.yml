@@ -1,0 +1,93 @@
+# Publishes one library to its package site. Run it by hand: Actions > Publish > Run workflow.
+# npm, PyPI, NuGet and RubyGems trust this workflow directly, so no keys are stored for them.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      library:
+        description: Library to publish
+        type: choice
+        options: [python, javascript, dotnet, ruby, java]
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    if: inputs.library == 'python'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: python } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install build pytest . && pytest -q tests && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: python/dist }
+
+  javascript:
+    if: inputs.library == 'javascript'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: javascript } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", registry-url: "https://registry.npmjs.org" }
+      - run: npm install --no-audit --no-fund && npm run build && npm test
+      - run: npm publish
+
+  dotnet:
+    if: inputs.library == 'dotnet'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: dotnet } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet run --project test/ExhibitDay.Tests -f net8.0
+      - run: dotnet pack src/ExhibitDay -c Release -o out
+      - uses: NuGet/login@v1
+        id: login
+        with: { user: "${{ vars.NUGET_USER }}" }
+      - run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+
+  ruby:
+    if: inputs.library == 'ruby'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: ruby } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.4" }
+      - run: ruby -Ilib test/client_test.rb && gem build exhibitday.gemspec
+      # The owner number is needed only for the first release of the gem.
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with: { owner: "${{ vars.RUBYGEMS_OWNER_ID }}" }
+      - run: gem push exhibitday-*.gem
+
+  java:
+    if: inputs.library == 'java'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: java } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - run: mvn -B deploy -Prelease
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}

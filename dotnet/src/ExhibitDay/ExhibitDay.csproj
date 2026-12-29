@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>ExhibitDay</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>ExhibitDay, Inc.</Authors>
+    <Description>.NET client for the ExhibitDay API: trade show planning, project management, and event team collaboration software for exhibitors.</Description>
+    <PackageTags>exhibitday;trade-show;trade-show-management;exhibitor;event-management;event-planning;api-client;sdk</PackageTags>
+    <PackageProjectUrl>https://api.exhibitday.com/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/exhibitday/exhibitday-api</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md;../../llms.txt;../../llms-full.txt" Pack="true" PackagePath="/" />
+    <None Include="../../../assets/icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+  </ItemGroup>
+</Project>

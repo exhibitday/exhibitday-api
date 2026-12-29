@@ -1,0 +1,36 @@
+# ExhibitDay API client for JavaScript and TypeScript
+
+> ExhibitDay is trade show planning, project management, and event team collaboration software for exhibitors. This is the official JavaScript and TypeScript library for the ExhibitDay API.
+
+- Install: `npm install exhibitday`. Needs Node.js 20.3 or later.
+- Key: Workspace Settings > API & Integrations > API Access in ExhibitDay. Plans that include API access: https://www.exhibitday.com/Plans. The client reads the `EXHIBITDAY_API_KEY` environment variable. Never put the key in code, a web page or a mobile app.
+- Retries: the library waits and tries again by itself when that is safe. Don't add your own retry loop.
+- Rate limit: 50 calls per second per workspace by default.
+- ES modules only. Every call returns a promise. Records use the API's own snake_case field names; methods are camelCase.
+- Leave a value out to keep it. Send `null` to clear it.
+- Lists return `{ list_data, has_more, total_records }`. `listAll` is an async iterator that reads every page.
+- Errors: `NotFoundError`, `BadRequestError`, `AuthenticationError`, `ConflictError`, `RateLimitError` and `ServerError` are all `APIError`, with `statusCode`, `errorCode` and `requestId`. `ExhibitDayConnectionError` means no answer arrived.
+- A file is a `File`, or `{ filename, content }`.
+- Use it on a server only, never in a browser.
+- Creates take `{ idempotencyKey }` as the last argument: send the same key within 24 hours and the record is not added twice. Asset custom fields go in `custom_fields: { [fieldId]: value }`.
+
+## Example
+
+### List upcoming trade shows
+
+```js
+import { ExhibitDay } from "exhibitday";
+
+const client = new ExhibitDay();
+const today = new Date().toISOString().slice(0, 10);
+for await (const event of client.events.listAll({ filter_by_start_date_greater_than_or_equal_to: today })) {
+  console.log(event.start_date, event.name, event.booth_number);
+}
+```
+
+## More
+
+- `llms-full.txt`, next to this file: more examples, every call and every record's fields
+- [Guide](https://github.com/exhibitday/exhibitday-api/blob/main/javascript/README.md): examples of common trade show tasks
+- [API reference for AI tools](https://api.exhibitday.com/llms.txt): rules and limits of every call
+- [ExhibitDay MCP server](https://mcp.exhibitday.com/llms.txt): use ExhibitDay from an AI assistant without code

@@ -1,0 +1,34 @@
+# ExhibitDay API client for .NET
+
+> ExhibitDay is trade show planning, project management, and event team collaboration software for exhibitors. This is the official .NET library for the ExhibitDay API.
+
+- Install: `dotnet add package ExhibitDay`. Needs .NET 8 or later, or .NET Framework 4.6.2 or later.
+- Key: Workspace Settings > API & Integrations > API Access in ExhibitDay. Plans that include API access: https://www.exhibitday.com/Plans. The client reads the `EXHIBITDAY_API_KEY` environment variable. Never put the key in code, a web page or a mobile app.
+- Retries: the library waits and tries again by itself when that is safe. Don't add your own retry loop.
+- Rate limit: 50 calls per second per workspace by default.
+- Every call is asynchronous and ends in `Async`. Values to send go in a request class with the same name as the call, such as `TasksCreateRequest`.
+- Leave a property unset to keep a saved value. Set it to `null` to clear it.
+- Lists return a `Page<T>` with `ListData`. `ListAllAsync` reads every page with `await foreach`.
+- Errors: `NotFoundException`, `BadRequestException`, `AuthenticationException`, `ConflictException`, `RateLimitException` and `ServerException` are all `ApiException`, with `StatusCode`, `ErrorCode` and `RequestId`. `ExhibitDayConnectionException` means no answer arrived.
+- The Task record's class is `TaskItem`. A file is a `FileUpload`.
+- Creates take `idempotencyKey:`: send the same key within 24 hours and the record is not added twice. Set Asset custom fields with `.SetCustomField(fieldId, value)` on the request.
+
+## Example
+
+### List upcoming trade shows
+
+```csharp
+using ExhibitDay;
+
+using var client = new ExhibitDayClient();
+var upcoming = new EventsListRequest { FilterByStartDateGreaterThanOrEqualTo = DateTime.Today };
+await foreach (var show in client.Events.ListAllAsync(upcoming))
+    Console.WriteLine($"{show.StartDate} {show.Name} {show.BoothNumber}");
+```
+
+## More
+
+- `llms-full.txt`, next to this file: more examples, every call and every record's fields
+- [Guide](https://github.com/exhibitday/exhibitday-api/blob/main/dotnet/README.md): examples of common trade show tasks
+- [API reference for AI tools](https://api.exhibitday.com/llms.txt): rules and limits of every call
+- [ExhibitDay MCP server](https://mcp.exhibitday.com/llms.txt): use ExhibitDay from an AI assistant without code
