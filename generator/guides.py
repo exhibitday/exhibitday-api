@@ -372,7 +372,7 @@ def readme(key):
     tasks = [(t, about, code[key]) for t, about, code in TASKS] + ([NEXT] if key == "javascript" else [])
     out = [f"# ExhibitDay API client for {name}", "", ABOUT, "",
            f"This is the official {name} library for the [ExhibitDay API](https://api.exhibitday.com/). Use it to read and change trade shows and "
-           "other events, tasks, booth services, staff, travel, shipments, giveaways, sponsorships, budgets, costs and asset reservations.", "",
+           "other events, tasks, booth services, staff, travel, shipments, giveaways, sponsorships, budgets, costs, assets, asset reservations, users and workspace settings. You can also search events, tasks, assets and people, and read the change logs.", "",
            "## Install", "", f"Needs {needs}.", "", MAVEN if key == "java" else f"```\n{install}\n```", "",
            "## Connect to ExhibitDay with an API key", "",
            "1. In ExhibitDay, go to **Workspace Settings > API & Integrations > API Access** and copy your workspace's API key. The [Plans page](https://www.exhibitday.com/Plans) shows which plans include API access.",
