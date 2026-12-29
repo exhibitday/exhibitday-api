@@ -42,13 +42,19 @@ Each guide has the same examples in its own language:
 
 ## What you can work with
 
-| Area | Examples |
+Every library covers every endpoint in the ExhibitDay API:
+
+| Area | What it includes |
 | --- | --- |
-| [Events](https://api.exhibitday.com/Help/V1?epf=1) | Trade shows and conferences, booth services, staff, travel, giveaways, shipments, sponsorships and the Playbook |
-| [Tasks](https://api.exhibitday.com/Help/V1?epf=2) | Tasks, sections, comments and attachments |
-| [Assets](https://api.exhibitday.com/Help/V1?epf=5) | Booths, displays and collateral; availability, reservations and inventory |
-| [Financials](https://api.exhibitday.com/Help/V1?epf=4) | Event costs, annual budgets and costs by cost center |
-| [References](https://api.exhibitday.com/Help/V1?epf=3) | Cost centers, custom fields, tags, types and statuses |
+| **[Events](https://api.exhibitday.com/Help/V1?epf=1)** | Trade shows and conferences: [Booth Services](https://api.exhibitday.com/Help/V1?epf=1&topic=booth-services), [Staff](https://api.exhibitday.com/Help/V1?epf=1&topic=staff), [Travel Reservations](https://api.exhibitday.com/Help/V1?epf=1&topic=travel-reservations), [Giveaways](https://api.exhibitday.com/Help/V1?epf=1&topic=giveaways), [Shipments](https://api.exhibitday.com/Help/V1?epf=1&topic=shipments), [Sponsorships](https://api.exhibitday.com/Help/V1?epf=1&topic=sponsorships), [Playbook](https://api.exhibitday.com/Help/V1?epf=1&topic=playbook), [Misc. Expenses & Credits](https://api.exhibitday.com/Help/V1?epf=100), [Objectives](https://api.exhibitday.com/Help/V1?epf=1&topic=objectives), [Related Tasks & Items](https://api.exhibitday.com/Help/V1?epf=1&topic=related-tasks-and-items), [Logs](https://api.exhibitday.com/Help/V1?epf=1&topic=logs) |
+| **[Tasks](https://api.exhibitday.com/Help/V1?epf=2)** | Tasks, sections and attachments: [Comments](https://api.exhibitday.com/Help/V1?epf=2&topic=comments), [Logs](https://api.exhibitday.com/Help/V1?epf=2&topic=logs) |
+| **[Assets](https://api.exhibitday.com/Help/V1?epf=5)** | Booths, displays and collateral: [Storage Locations](https://api.exhibitday.com/Help/V1?epf=5&topic=storage-locations), [Inventory Adjustments](https://api.exhibitday.com/Help/V1?epf=5&topic=inventory-adjustments), [Availability](https://api.exhibitday.com/Help/V1?epf=5&topic=availability), [Reservations](https://api.exhibitday.com/Help/V1?epf=5&topic=reservations), [Logistical Records](https://api.exhibitday.com/Help/V1?epf=5&topic=logistical-records), [Pull Sheet](https://api.exhibitday.com/Help/V1?epf=5&topic=pull-sheet), [Images](https://api.exhibitday.com/Help/V1?epf=5&topic=images), [Logs](https://api.exhibitday.com/Help/V1?epf=5&topic=logs) |
+| **[Financials](https://api.exhibitday.com/Help/V1?epf=4)** | Annual budgets and costs by cost center: [Event Costs](https://api.exhibitday.com/Help/V1?epf=4&topic=event-costs), [Misc. Annual Expenses](https://api.exhibitday.com/Help/V1?epf=4&topic=misc-annual-expenses-credits) |
+| **[Users & Resources](https://api.exhibitday.com/Help/V1?epf=6&topic=users)** | The people and resources in your workspace, and the events they're involved in |
+| **[Workspace Settings](https://api.exhibitday.com/Help/V1?epf=6)** | Workspace information and settings: [User Invitations](https://api.exhibitday.com/Help/V1?epf=6&topic=user-invitations) |
+| **[Workspace Logs](https://api.exhibitday.com/Help/V1?epf=6&topic=logs)** | Who changed what, and when |
+| **[Search](https://api.exhibitday.com/Help/V1?epf=3&topic=search)** | One search across events, tasks, assets and people |
+| **[References](https://api.exhibitday.com/Help/V1?epf=3)** | Lookup lists: cost centers, custom fields, tags, types and statuses |
 
 ## More ways to connect
 

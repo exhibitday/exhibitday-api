@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/exhibitday/exhibitday-api",
+  "public_key": "pk_H8i37AL0txZaHiJEeMDgJ",
+  "projectTitle": "ExhibitDay API",
+  "description": "Official Python, JavaScript, .NET, Java and Ruby libraries for the ExhibitDay API. ExhibitDay is trade show planning, project management, and event team collaboration software for exhibitors.",
+  "excludeFolders": ["generator"],
+  "rules": [
+    "Read the workspace API key from the EXHIBITDAY_API_KEY environment variable. Never put the key in code, a web page or a mobile app.",
+    "The libraries wait and try again by themselves when that is safe. Don't add your own retry loop.",
+    "Leave a value out to keep what is saved. Send null (None in Python, nil in Ruby) to clear it.",
+    "To read every record, use the call that lists all pages instead of asking for one page.",
+    "Send an idempotency key when creating a record, so repeating the call within 24 hours doesn't add it twice."
+  ]
+}
